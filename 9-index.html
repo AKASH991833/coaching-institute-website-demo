@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merit Point Classes — Coaching for Class 8 to 12 (Demo Site)</title>
+<meta name="description" content="Demo website for a coaching institute. Sample content for demonstration only.">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root{
+    --ink:#0d1b3e;
+    --ink-soft:#33405c;
+    --muted:#63708c;
+    --accent:#0d6b4f;
+    --accent-ink:#0a5540;
+    --accent-soft:#eef7f2;
+    --line:#e7e9f0;
+    --soft:#f7f8fb;
+    --white:#fff;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(13,27,62,.04), 0 12px 32px -12px rgba(13,27,62,.18);
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--white);color:var(--ink)}
+  body{font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+  p{margin:0}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:11px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, background .15s ease, border-color .15s ease;white-space:nowrap}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#cfd4e0}
+  .btn-wa{background:#0f7a3d;color:#fff}
+  .btn-wa:hover{background:#0c6633}
+
+  .demo-strip{background:var(--ink);color:#fff;font-size:12.5px}
+  .demo-strip .wrap{display:flex;align-items:center;gap:10px;min-height:34px;justify-content:center;text-align:center;flex-wrap:wrap}
+  .demo-strip b{font-weight:700;letter-spacing:.12em;font-size:11px;text-transform:uppercase;background:rgba(255,255,255,.14);padding:3px 8px;border-radius:5px}
+  .demo-strip span{opacity:.85}
+
+  header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.015em;font-size:16.5px;white-space:nowrap}
+  .mark{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:13px;font-weight:800;flex:0 0 auto}
+  .nav-links{display:none;gap:26px;margin-left:auto;font-size:14.5px;font-weight:550;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .nav-cta .btn{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+  .nav-links + .nav-cta{margin-left:0}
+
+  .hero{padding:34px 0 8px}
+  .hero-grid{display:grid;gap:26px;align-items:center}
+  .hero h1{font-size:clamp(29px,7.6vw,46px);letter-spacing:-.03em;margin:12px 0 0}
+  .hero .sub{margin-top:14px;font-size:16.5px;color:var(--ink-soft);max-width:46ch}
+  .hero-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .trust div{font-size:12px;color:var(--muted);line-height:1.35}
+  .trust b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+  .hero-art{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fbfbfd,#f2f5f8);padding:16px}
+  .board{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px}
+  .board .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .board h4{font-size:13.5px;letter-spacing:0}
+  .board .cap{font-size:11.5px;color:var(--muted)}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:118px;margin-top:14px}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+  .bar i{display:block;width:100%;background:var(--accent-soft);border:1px solid #cfe6db;border-radius:6px 6px 3px 3px;position:relative}
+  .bar i b{position:absolute;inset:auto 0 0 0;display:block;background:var(--accent);border-radius:6px 6px 3px 3px}
+  .bar span{font-size:10.5px;color:var(--muted)}
+  .board .foot{margin-top:10px;font-size:11px;color:var(--muted)}
+
+  section{padding:52px 0}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:clamp(23px,5.4vw,32px);margin-top:8px}
+  .sec-head p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:54ch}
+
+  .grid-courses{display:grid;grid-template-columns:1fr;gap:12px}
+  .course{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .18s ease,transform .18s ease}
+  .course:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .course .top{display:flex;align-items:center;gap:10px}
+  .course .ic{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);flex:0 0 auto}
+  .course h3{font-size:15.5px}
+  .course .meta{font-size:12.5px;color:var(--muted)}
+  .course .fee{font-weight:750;font-size:15px;margin-top:4px}
+  .course .fee small{font-weight:500;color:var(--muted);font-size:12px}
+  .course .btn{margin-top:10px;min-height:40px;font-size:13.5px;border-radius:9px}
+
+  .perks{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0}
+  .perks .row{display:grid;gap:18px;grid-template-columns:1fr}
+  .perk{display:flex;gap:12px;align-items:flex-start}
+  .perk .ic{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;color:var(--accent)}
+  .perk h3{font-size:15px}
+  .perk p{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+  .table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--soft);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  td b{font-weight:650}
+  td.nowrap{white-space:nowrap}
+  @media (max-width:719px){
+    .table-wrap{border:0;background:transparent;overflow:visible}
+    table,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody tr{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;padding:4px 0 8px}
+    tbody td{border:0;padding:5px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;text-align:right}
+    tbody td:before{content:attr(data-label);color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;text-align:left;flex:0 0 auto;padding-top:2px}
+    tbody td:first-child{font-size:15.5px;padding:10px 14px 9px;margin-bottom:4px;border-bottom:1px dashed var(--line);text-align:left}
+    tbody td:first-child:before{display:none}
+    tbody td.nowrap{white-space:normal}
+  }
+
+  .quotes{display:grid;gap:12px}
+  .quote{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff}
+  .quote p{font-size:14.5px;color:var(--ink-soft)}
+  .quote .who{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+  .visit{display:grid;gap:20px}
+  .panel{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .map{width:100%;height:260px;border:0;display:block}
+  .panel .pad{padding:20px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--muted)}
+  .kv span:last-child{font-weight:600;text-align:right}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .visit-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .visit-actions .btn{flex:1 1 140px}
+
+  footer.site{border-top:1px solid var(--line);padding:30px 0 96px;background:#fff}
+  .foot{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .demo-note{margin-top:14px;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
+
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mobile-bar .btn{flex:1;min-height:46px;font-size:14.5px}
+
+  @media (max-width:559px){
+    .nav-cta .btn-ghost{display:none}
+  }
+  @media (min-width:720px){
+    .grid-courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .perks .row{grid-template-columns:repeat(3,1fr);gap:26px}
+    .visit{grid-template-columns:1.15fr .85fr;align-items:start}
+    .map{height:100%;min-height:380px}
+    .quotes{grid-template-columns:1fr 1fr}
+    .hero{padding:56px 0 16px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}
+  }
+  @media (min-width:900px){
+    .nav-links{display:flex}
+    .grid-courses{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .mobile-bar{display:none}
+    footer.site{padding-bottom:34px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="wrap"><b>Demo</b><span>Sample website. Institute name, fees and results are placeholders.</span></div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand"><span class="mark">MP</span> Merit Point Classes</div>
+    <nav class="nav-links">
+      <a href="#courses">Courses</a>
+      <a href="#timings">Timings</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+919918331262">Call</a>
+      <a class="btn btn-primary" href="#" data-wa="general">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Classes 8 to 12 · Science &amp; Commerce</div>
+        <h1>Coaching that keeps the marks moving.</h1>
+        <p class="sub">Small batches, a test every week and a teacher who calls you when the marks slip. Science, commerce and foundation batches for Class 8 to 12, morning and evening.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#courses">See courses</a>
+          <a class="btn btn-ghost" href="#" data-wa="demo">Book a free demo class</a>
+        </div>
+        <div class="trust">
+          <div><b>24 max</b> Students per batch</div>
+          <div><b>Weekly tests</b> With parent updates</div>
+          <div><b>6 days</b> Doubt clearing</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="board">
+          <div class="row"><h4>Class 10 board results</h4><span class="cap">Sample data</span></div>
+          <div class="bars" id="bars"></div>
+          <p class="foot">Share of students above 75% each year. Replace with the institute's real result sheet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Courses</div>
+          <h2>Batches running now</h2>
+          <p>Fees are per month and include printed test papers. Tap a batch to ask about seats, timings or a free demo class on WhatsApp.</p>
+        </div>
+      </div>
+      <div class="grid-courses" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <div class="perks">
+    <div class="wrap">
+      <div class="row">
+        <div class="perk">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+          <div><h3>Small batches only</h3><p>24 students to a batch, so the teacher knows which sum each student keeps getting wrong.</p></div>
+        </div>
+        <div class="perk">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <div><h3>Weekly test, marks on WhatsApp</h3><p>Every Saturday test, marks sent home the same night, with the chapter to revise.</p></div>
+        </div>
+        <div class="perk">
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <div><h3>Notes and paper sets</h3><p>Printed notes for every chapter and last five years' question papers, included in the fee.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="timings">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Timings</div>
+          <h2>Batch schedule</h2>
+          <p>Monday to Saturday. Sunday is test and revision day, 9:00 to 11:00 am.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Batch</th><th>Classes</th><th>Days</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Batch"><b>Foundation</b></td><td data-label="Classes">8, 9</td><td data-label="Days">Mon, Wed, Fri</td><td data-label="Time" class="nowrap">4:00 – 5:30 pm</td></tr>
+            <tr><td data-label="Batch"><b>SSC Board</b></td><td data-label="Classes">10</td><td data-label="Days">Mon to Sat</td><td data-label="Time" class="nowrap">6:00 – 7:30 am</td></tr>
+            <tr><td data-label="Batch"><b>Science PCM</b></td><td data-label="Classes">11, 12</td><td data-label="Days">Mon to Sat</td><td data-label="Time" class="nowrap">7:30 – 9:00 am</td></tr>
+            <tr><td data-label="Batch"><b>Science PCB</b></td><td data-label="Classes">11, 12</td><td data-label="Days">Mon to Sat</td><td data-label="Time" class="nowrap">3:30 – 5:00 pm</td></tr>
+            <tr><td data-label="Batch"><b>Commerce</b></td><td data-label="Classes">11, 12</td><td data-label="Days">Mon to Sat</td><td data-label="Time" class="nowrap">5:15 – 6:45 pm</td></tr>
+            <tr><td data-label="Batch"><b>Spoken English</b></td><td data-label="Classes">All</td><td data-label="Days">Tue, Thu</td><td data-label="Time" class="nowrap">7:00 – 8:00 pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Parents</div>
+          <h2>What parents say</h2>
+          <p>Sample reviews for this demo. Real reviews and topper photos go here on a live site.</p>
+        </div>
+      </div>
+      <div class="quotes">
+        <div class="quote">
+          <p>“Maths was the weak subject at home. Two terms later he is solving the paper on his own and the teacher calls me every Saturday with the marks.”</p>
+          <div class="who">Parent of a Class 10 student · sample review</div>
+        </div>
+        <div class="quote">
+          <p>“The batch is small, so doubts get cleared in class itself. Fees are clear, no extra charges for test papers.”</p>
+          <div class="who">Parent of a Class 12 commerce student · sample review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Visit us</div>
+          <h2>Address and office hours</h2>
+          <p>Two minutes from the station, second floor, lift available.</p>
+        </div>
+      </div>
+      <div class="visit">
+        <div class="panel">
+          <iframe class="map" title="Map of institute location (sample address)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Naupada%2C%20Thane%20West%2C%20Maharashtra%20400602&output=embed"></iframe>
+        </div>
+        <div class="panel">
+          <div class="pad">
+            <h3 style="font-size:17px">Merit Point Classes</h3>
+            <p class="muted" style="font-size:14px;margin-top:6px">2nd floor, Ram Maruti Road,<br>Naupada, Thane West 400602</p>
+            <div style="margin-top:16px">
+              <div class="kv"><span>Office</span><span>9:00 am – 8:00 pm</span></div>
+              <div class="kv"><span>Classes</span><span>6:00 am – 8:00 pm</span></div>
+              <div class="kv"><span>Sunday</span><span>Test day, 9:00 – 11:00 am</span></div>
+              <div class="kv"><span>Phone</span><span>+91 99183 31262</span></div>
+            </div>
+            <div class="visit-actions">
+              <a class="btn btn-primary" href="tel:+919918331262">Call now</a>
+              <a class="btn btn-wa" href="#" data-wa="general">WhatsApp us</a>
+            </div>
+            <p class="note">Address is a sample for this demo. On a real site it is replaced with the institute's own address and Google listing. <a href="https://www.google.com/maps/search/?api=1&amp;query=Naupada%2C+Thane+West+400602" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Open in Google Maps</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>© <span id="yr">2026</span> Merit Point Classes (demo)</div>
+      <div><a href="#courses">Courses</a> · <a href="#timings">Timings</a> · <a href="#visit">Visit</a></div>
+    </div>
+    <p class="demo-note">This is a demo website to show what an institute site looks like. The name, fees, results, reviews and address are sample content, not a real business.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+919918331262">Call now</a>
+  <a class="btn btn-wa" href="#" data-wa="general">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PHONE = "919918331262";
+
+  var courses = [
+    {name:"Foundation (Class 8–9)", meta:"Maths, Science, English · 3 days a week", fee:1500, ic:"grid"},
+    {name:"SSC Board (Class 10)", meta:"All subjects · daily 6:00 am batch", fee:2200, ic:"book"},
+    {name:"Science PCM (Class 11–12)", meta:"Physics, Chemistry, Maths · JEE basics", fee:3200, ic:"flask"},
+    {name:"Science PCB (Class 11–12)", meta:"Physics, Chemistry, Biology · NEET basics", fee:3200, ic:"leaf"},
+    {name:"Commerce (Class 11–12)", meta:"Accounts, Economics, Business Studies", fee:2800, ic:"chart"},
+    {name:"Spoken English", meta:"Grammar, speaking practice · Tue &amp; Thu", fee:1200, ic:"mic"}
+  ];
+
+  var icons = {
+    grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>',
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+    flask:'<path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/>',
+    leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.5 5-6"/>',
+    chart:'<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
+    mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/>'
+  };
+
+  function waLink(msg){ return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg); }
+
+  var html = "";
+  courses.forEach(function(c){
+    var msg = "Hello, I saw your demo website. I want to know about the " + c.name.replace(/&amp;/g,"&") + " batch: seats, timings and a free demo class.";
+    html += '<article class="course">'
+      + '<div class="top"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + icons[c.ic] + '</svg></span>'
+      + '<h3>' + c.name + '</h3></div>'
+      + '<p class="meta">' + c.meta + '</p>'
+      + '<p class="fee">₹' + c.fee.toLocaleString("en-IN") + ' <small>/ month</small></p>'
+      + '<a class="btn btn-wa" href="' + waLink(msg) + '" target="_blank" rel="noopener">Ask about this batch</a>'
+      + '</article>';
+  });
+  document.getElementById("courseGrid").innerHTML = html;
+
+  // results bars (sample)
+  var years = [["2022",62],["2023",71],["2024",78],["2025",84],["2026",89]];
+  var bars = "";
+  years.forEach(function(y){
+    bars += '<div class="bar"><i style="height:100%"><b style="height:' + y[1] + '%"></b></i><span>' + y[0] + '</span></div>';
+  });
+  document.getElementById("bars").innerHTML = bars;
+
+  var msgs = {
+    general: "Hello, I found your institute website. Please share the batch timings, fees and admission process.",
+    demo: "Hello, I want to book a free demo class for my child. Please tell me the available slots."
+  };
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href = waLink(msgs[a.getAttribute("data-wa")] || msgs.general);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
